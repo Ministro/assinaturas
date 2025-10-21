@@ -1,0 +1,9 @@
+{
+  "name": "assinatura-pdf",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "formidable": "^3.5.2",
+    "pdf-lib": "^1.17.1"
+  }
+}
