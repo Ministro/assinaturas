@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assinatura PDF</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #0070f3;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0059c1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Assinar PDF</h2>
+    <input type="file" id="pdfInput" accept="application/pdf" />
+    <button id="uploadBtn">Enviar e Assinar</button>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    document.getElementById("uploadBtn").onclick = async () => {
+      const file = document.getElementById("pdfInput").files[0];
+      if (!file) {
+        alert("Selecione um arquivo PDF!");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      document.getElementById("status").innerText = "Enviando...";
+
+      try {
+        const response = await fetch("/api/upload", {
+          method: "POST",
+          body: formData
+        });
+
+        if (!response.ok) throw new Error("Erro ao enviar");
+
+        const data = await response.json();
+        document.getElementById("status").innerHTML = `
+          ✅ Assinatura concluída! <br>
+          <a href="${data.url}" target="_blank">Baixar PDF Assinado</a>
+        `;
+      } catch (err) {
+        document.getElementById("status").innerText = "❌ Erro ao enviar o PDF.";
+        console.error(err);
+      }
+    };
+  </script>
+</body>
+</html>
